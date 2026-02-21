@@ -4,7 +4,7 @@ The rules engine (`scripts/lib/engine.py`) is CrumbGuard's classification core. 
 
 - **KNOWN_GOOD** -- matches an allowlist entry or known-good expectation; auto-skipped in reports.
 - **KNOWN_BAD** -- matches suspicious criteria with an assigned severity; auto-flagged.
-- **UNKNOWN** -- no match in either direction; queued for Claude triage.
+- **UNKNOWN** -- no match in either direction; queued for agent-assisted triage.
 
 All classification is **multi-signal**: the engine checks name, path, signer, parent process, command line, and other fields together. It never classifies on a single field in isolation.
 
@@ -521,7 +521,7 @@ Points accumulate per finding. Severity thresholds: LOW >= 10, MEDIUM >= 30, HIG
 | `date_added` | Yes | string | ISO date when entry was added |
 | `reason` | Yes | string | Why this was allowlisted |
 | `sources` | Yes | list of strings | Reference URLs supporting the decision |
-| `approved_by` | Yes | string | `"user"` or `"claude+user"` (never just `"claude"`) |
+| `approved_by` | Yes | string | `"user"` or `"agent+user"` (never just `"agent"`) |
 
 **Example entry:**
 
@@ -533,7 +533,7 @@ Points accumulate per finding. Severity thresholds: LOW >= 10, MEDIUM >= 30, HIG
     "date_added": "2026-02-15",
     "reason": "User dual-boots with NVMe swap; Secure Boot intentionally off",
     "sources": ["https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot"],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 
@@ -925,7 +925,7 @@ Allowlist entries are added through the `/triage` workflow and require user appr
     "date_added": "2026-02-21",
     "reason": "Known vendor application, verified by signer",
     "sources": ["https://vendor.com/docs", "https://learn.microsoft.com/..."],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 

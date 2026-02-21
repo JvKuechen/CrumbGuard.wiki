@@ -45,7 +45,7 @@ These fields are required for audit trail and do not affect matching.
 | `date_added` | Yes | string | ISO date when the entry was added (e.g., `"2026-02-21"`). |
 | `reason` | Yes | string | Human-readable explanation of why this was allowlisted. |
 | `sources` | Yes | list of strings | Reference URLs supporting the decision (MS Learn, MITRE, vendor docs, etc.). |
-| `approved_by` | Yes | string | Who approved: `"user"` or `"claude+user"`. See [Approval Model](#approval-model). |
+| `approved_by` | Yes | string | Who approved: `"user"` or `"agent+user"`. See [Approval Model](#approval-model). |
 | `signer` | No | string | Informational only. Records the expected Authenticode signer. Not used in matching. |
 
 ---
@@ -136,7 +136,7 @@ This suppresses port 443 for **every** process -- nginx, malware, a reverse shel
     "date_added": "2026-02-21",
     "reason": "nginx HTTPS listener",
     "sources": ["https://nginx.org/en/docs/"],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 
@@ -161,7 +161,7 @@ Allowlist a third-party application that consistently appears as UNKNOWN.
         "https://mullvad.net/en/help/verifying-signatures/",
         "https://github.com/mullvad/mullvadvpn-app"
     ],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 
@@ -204,7 +204,7 @@ Allowlist a startup entry for a known application.
         "https://support.discord.com/hc/en-us/articles/115004301447",
         "https://discord.com/safety"
     ],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 
@@ -224,7 +224,7 @@ Allowlist a specific security check that fails for a known reason.
     "sources": [
         "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot"
     ],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 
@@ -239,9 +239,9 @@ Every allowlist entry must have an `approved_by` field recording who authorized 
 | Value | Meaning |
 |-------|---------|
 | `"user"` | The user explicitly requested this addition (e.g., "yes, whitelist this"). |
-| `"claude+user"` | Claude proposed the entry with evidence, the user reviewed and confirmed. |
+| `"agent+user"` | The agent proposed the entry with evidence, the user reviewed and confirmed. |
 
-**Never use `"claude"` alone.** The user must always confirm before an entry is added to the allowlist. This is enforced by policy, not by code -- the engine does not validate the `approved_by` value, but the triage protocol requires user confirmation for every addition.
+**Never use `"agent"` alone.** The user must always confirm before an entry is added to the allowlist. This is enforced by policy, not by code -- the engine does not validate the `approved_by` value, but the triage protocol requires user confirmation for every addition.
 
 ### Why User Approval is Required
 

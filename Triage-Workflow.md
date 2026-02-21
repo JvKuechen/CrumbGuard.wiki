@@ -1,6 +1,6 @@
 # Triage Workflow
 
-Triage is the process of reviewing UNKNOWN findings -- items the rules engine could not classify as either KNOWN_GOOD or KNOWN_BAD. Claude reviews these findings, gathers evidence, and presents a recommendation to the user for approval.
+Triage is the process of reviewing UNKNOWN findings -- items the rules engine could not classify as either KNOWN_GOOD or KNOWN_BAD. The agent reviews these findings, gathers evidence, and presents a recommendation to the user for approval.
 
 This page documents when triage happens, what evidence is required, how whitelisting decisions are made, and when to escalate instead of triaging.
 
@@ -140,15 +140,15 @@ The rollback step gives the user a concrete action path if their investigation r
 
 The decision to add an item to the allowlist follows a strict protocol:
 
-1. Claude presents the finding with evidence (2+ sources, verification step, rollback step).
-2. Claude proposes an allowlist entry with all required fields (`kind`, `name`/`path_pattern`/etc., `date_added`, `reason`, `sources`, `approved_by`).
+1. The agent presents the finding with evidence (2+ sources, verification step, rollback step).
+2. The agent proposes an allowlist entry with all required fields (`kind`, `name`/`path_pattern`/etc., `date_added`, `reason`, `sources`, `approved_by`).
 3. The user reviews the evidence and the proposed entry.
 4. The user explicitly confirms or rejects the addition.
-5. If confirmed, the entry is added to `rules/allowlist.json` with `approved_by` set to `"claude+user"`.
+5. If confirmed, the entry is added to `rules/allowlist.json` with `approved_by` set to `"agent+user"`.
 
 ### Rules
 
-- **Never auto-whitelist.** Claude must not add entries to the allowlist without user confirmation, regardless of confidence level.
+- **Never auto-whitelist.** The agent must not add entries to the allowlist without user confirmation, regardless of confidence level.
 - **Signed + known install pattern.** An item may be whitelisted only if it is signed by a known vendor AND matches a known install pattern. Unsigned items should not be whitelisted.
 - **Scoped entries.** Entries should be as narrow as possible. Use `kind` + `name` + `path_pattern` together. Avoid kind-only or port-only entries for high-value kinds (see [[Allowlist Reference]] for safety guards).
 - **If uncertain, do not whitelist.** If evidence suggests the item is benign but cannot be fully confirmed, set the verdict to UNKNOWN with severity LOW or INFO and let the user decide. Not every UNKNOWN finding needs to be whitelisted -- some are simply informational.
@@ -157,7 +157,7 @@ The decision to add an item to the allowlist follows a strict protocol:
 
 ## Escalation Triggers
 
-Some findings must NOT be triaged. If any of the following conditions are true, Claude must stop the triage workflow immediately and present the findings to the user for manual investigation:
+Some findings must NOT be triaged. If any of the following conditions are true, the agent must stop the triage workflow immediately and present the findings to the user for manual investigation:
 
 | Trigger | Why |
 |---------|-----|
@@ -253,7 +253,7 @@ If the binary turns out to be illegitimate:
         "https://www.corsair.com/us/en/icue",
         "https://help.corsair.com/hc/en-us/articles/360025166712-Perform-a-clean-reinstallation-of-iCUE"
     ],
-    "approved_by": "claude+user"
+    "approved_by": "agent+user"
 }
 ```
 

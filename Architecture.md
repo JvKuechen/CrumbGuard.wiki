@@ -403,11 +403,11 @@ Allowlist entries are added through the triage workflow, not by hand-editing. Ea
   "date_added": "2026-02-21",
   "reason": "Expected vendor software per MS Learn and vendor docs",
   "sources": ["https://learn.microsoft.com/...", "https://vendor.com/docs/..."],
-  "approved_by": "claude+user"
+  "approved_by": "agent+user"
 }
 ```
 
-The `approved_by` field is always `"user"` or `"claude+user"`. Auto-whitelisting without user confirmation is never permitted.
+The `approved_by` field is always `"user"` or `"agent+user"`. Auto-whitelisting without user confirmation is never permitted.
 
 ### Adding a Security Config Check
 
