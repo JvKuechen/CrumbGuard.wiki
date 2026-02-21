@@ -21,7 +21,7 @@ CrumbGuard is a local-first Windows 11 security audit tool that augments Windows
 ### Optional Pipelines
 
 - [[CVE Pipeline]] -- Software inventory, CPE mapping, NVD API sync, and CVE cross-referencing. Includes NVD API key setup and `--manual-only` usage.
-- [[File Analysis (Deep Scan)]] -- The five local file analyzers (SignTool, PE heuristics, YARA-X, capa, ClamAV): setup, cost ordering, and how results feed back into classification.
+- [[File Analysis]] -- The five local file analyzers (SignTool, PE heuristics, YARA-X, capa, ClamAV): setup, cost ordering, and how results feed back into classification.
 - [[Threat Intelligence Providers]] -- Tiered provider architecture (Tier 0 through Tier 3), API key configuration, SQLite caching, and per-provider details.
 
 ### Reference

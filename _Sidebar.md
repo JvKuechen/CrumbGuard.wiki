@@ -14,7 +14,7 @@
 **Optional Pipelines**
 
 - [[CVE Pipeline]]
-- [[File Analysis (Deep Scan)]]
+- [[File Analysis]]
 - [[Threat Intelligence Providers]]
 
 **Reference**
